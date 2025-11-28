@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filter and Sort Students</title>
+</head>
+<body>
+
+  <h2>Students Scoring Above 60 (Sorted by Marks)</h2>
+  <div id="output"></div>
+
+  <script>
+    const students = [
+      { name: "Alice", marks: 58 },
+      { name: "Bob", marks: 85 },
+      { name: "Charlie", marks: 92 },
+      { name: "David", marks: 45 },
+      { name: "Emma", marks: 76 },
+      { name: "Frank", marks: 63 },
+      { name: "Grace", marks: 89 },
+      { name: "Hannah", marks: 95 },
+      { name: "Ian", marks: 54 },
+      { name: "Jack", marks: 79 },
+      { name: "Kate", marks: 67 },
+      { name: "Leo", marks: 88 },
+      { name: "Mia", marks: 91 },
+      { name: "Nathan", marks: 72 },
+      { name: "Olivia", marks: 82 }
+    ];
+
+    function processStudents(students) {
+      // Filter students with marks above 60
+      const filtered = students.filter(student => student.marks > 60);
+
+      // Sort in descending order of marks
+      const sorted = filtered.sort((a, b) => b.marks - a.marks);
+
+      // Map to extract only names
+      const names = sorted.map(student => student.name);
+
+      return names;
+    }
+
+    // Get processed student names
+    const result = processStudents(students);
+
+    // Display output on webpage
+    const outputDiv = document.getElementById("output");
+    outputDiv.innerHTML = `<p>${result.join(", ")}</p>`;
+
+    // Optional: also log in console
+    console.log(result);
+  </script>
+
+</body>
+</html>
